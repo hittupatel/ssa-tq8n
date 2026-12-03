@@ -186,7 +186,7 @@ function review(){
   const inPlace = l => `${l.filter(i=>S.ans[i.id]?.a==="yes").length} of ${l.length} in place`;
   const perAng = ["k","c","r"].map((s,k) => [`${STEPS[k+1][1]} · ${STEPS[k+1][2]}`, [...items(s),...ownItems(s)]]);
   const perTeam = ["admin","sabha","kirtan","vyav","exam"].map(t => [TEAMS[t].name, all.filter(i => i.team === t)]);
-  const top = candidates().slice(0,3);
+  const top = candidates().slice(0,5);
   return `<h2>સંકલ્પ · Review and choose our goals</h2><p class="lead">${esc(S.center)} · ${esc(typeName(S.type))} · Satsang</p>
   <div class="card"><span class="f">Where we stand</span>
     <div class="stack" aria-hidden="true">${[["yes","var(--yes)"],["partly","var(--partly)"],["no","var(--no)"],["open","var(--line)"]].filter(([k])=>c[k]).map(([k,col])=>`<span style="width:${pct(c[k])};background:${col}"></span>`).join("")}</div>
